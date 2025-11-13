@@ -1,4 +1,3 @@
-# Getting Started
 Here you will be guided through the installation process. You will have to install the prerequisites first. 
 
 **WARNING:** This page is under construction. Some links may not work.
@@ -14,7 +13,7 @@ Your system will have to meet the baseline requirements for the application to w
 * CPU: Must support DDR4 or DDR5.
 
 **Required Software:**
-[Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170). This is required for both LLamaCPP and RenEngine to work.
+* [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170). This is required for both LLamaCPP and RenEngine to work.
 
 ## GPU Prerequisites
 Running AI models locally requires significant computing power. Please ensure your system meets the baseline. If you use application without meeting the baseline you risk damage to your system. A minimum of 8GB VRAM is required for the smaller models.
@@ -67,4 +66,47 @@ Every option has a basic description. You can also hover over the info icon to v
 Here you can download some models. All GGUF models are supported even if they aren't in the list. The list is not constantly updated with newer versions or models.
 
 # Character / Users
-TODO
+To start roleplaying or creating a story, you will have to create a character (`New Character`). The character creator is designed for roleplay with fictional characters. It is more than possible to create a generic assistant to help with story telling.
+
+First, explore the configuration tabs. You should see `Character` `User` `Lorebook` `Chat` `Model`.
+
+### Placeholders
+Throughout the configuration process you might need to use placeholders. Placeholders allow for dynamic text to be used. For an example, you can use a placeholder in place of the user's display name. If you have an idea for a placeholder and want to see it implemented make an issue report.
+
+* {user} The user display name
+* {character} The character display name
+* {usr}
+* {chara}
+* {{chara}}
+* {{character}}
+
+### Character
+The character tab is the main configuration for your character. As of version 1.1.2 there are three configuration fields. `Character ID` `Display Name` and `Persona`.
+
+* **Character ID:** This is a unique name for the character.
+* **Character Display Name:** The name that is displayed in chat.
+* **Persona:** The character's description and background.
+
+It is very important to understand your system's limitations. Every model and system has a limit to how many tokens it can process. A token is the fundamental units of text that AI models process. If you use too many tokens the chat or story won't progress. If you use too little, the AI may diverge or have a lack of understanding.
+Make sure you use under 50% of your available context. By default, models are configured with a max context size of `4096`. Be sure your character's background story doesn't exceed 50% of your max context size. For more information and help read the [Context Size Guide]().
+
+#### Importing / Exporting
+You can use an existing character by importing the card. A character card is a png file which contains metadata for the character fields. CCA supports both SillyTavern and BackyardAI character cards. You can also export your character card and share with others. However, CCA exported cards only work on CCA. They are incompatible with SillyTavern and BackyardAI.
+
+### User
+The user tab is where you configure your own persona. It has the same fields as character. If you made a user template you can select it from the drop-down box.
+
+* **User Display Name:** Your name that is displayed in chat.
+* **User Persona:** Your description and background.
+
+#### Importing / Exporting
+Just like with the character, you can export and import users. The same restrictions apply.
+
+### Chat
+The chat tab is where you can set the scene for the chat. You can configure the assistant's first message and the chat scenario.
+
+* **First Message:** Have the character start the chat with a specific message.
+* **Chat Scenario:** Set the scene for the chat.
+
+### Model
+The model tab is experimental. It is recommended to configure model settings the `Models/Backend` page.
