@@ -49,7 +49,7 @@ You will be shown the settings tab first. You can navigate to other tabs at the 
 * **GPU Device:** You can leave it at auto, but ensure there is another option displayed.
 * **Model Path**: By default, this will download models into %appdata/chat-app/models/%. It is recommended to use a dedicated drive for storing models.
 * **Model Selection**: Selects the current model to use.
-* **GPU Layers**: This determines how much of the GPU to use. You can go to the [GPU Layer Guide]() for more information and help.
+* **GPU Layers**: This determines how much of the GPU to use. You can go to the [GPU Layer Guide](https://github.com/HackusatePvP/character-chat-app/wiki/Optimizing-GPU-Layers) for more information and help.
 * **Memory Lock**: This disables model swapping by locking the model into RAM. Can increase performance but not guaranteed.
 * **Flash Attention**: This optimizes model computing to generate better performance. Some models lose performance and quality with this on.
 
