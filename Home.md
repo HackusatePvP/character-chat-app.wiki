@@ -1,9 +1,10 @@
 # CCA
 CCA is a free, open sourced AI interface designed for roleplay and story telling. Here you will find guides and resources to help you. Please jump to [getting started]() if you haven't installed the application.
 
+**WARNING:** The entire wiki is under construction.
+
 ## Table Of Contents
-* [Getting Started]()
-  * [Vulkan]()
-  * [Cuda]()
-  * [HIP]()
-* [Models]()
+* [Getting Started](https://github.com/HackusatePvP/character-chat-app/wiki/Getting-Started)
+  * [Basic Setup](https://github.com/HackusatePvP/character-chat-app/wiki/Getting-Started#basic-setup)
+  * [Characters and Users](https://github.com/HackusatePvP/character-chat-app/wiki/Getting-Started#character--users)
+* [Guides]()
