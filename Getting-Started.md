@@ -30,7 +30,7 @@ Please make sure you have read and understood the above sections. There are mult
 ## Executable (.msi, .exe)
 Open the executable file and follow the onscreen instructions. It is recommended to make a start-up, and desktop shortcuts. Once the installation is done launch the program `CCA.exe`. 
 
-The executables are packaged with jpackage. The jpackage scripts are bundled with every release. `jpackage.scripts.zip`
+You may be prompted for updates upon starting the app. Even if it is the latest release, this is normal. CCA relies on other software to make a fully functional app. You may be prompted to update llamacpp or various other third-party software. The executables are packaged with jpackage. The jpackage scripts are bundled with every release. `jpackage.scripts.zip`
 
 ## Zip
 Extract the zip to your desired location. Run either `run.bat` or `run_console.bat`.
