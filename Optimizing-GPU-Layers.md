@@ -1,14 +1,17 @@
-Here you will understand how to optimize your system and get the most out of model performance.
+As of version 1.1.3 GPU layers have been removed. The application now sets the amount of layers base on VRAM allocation.
 
-## Basics
-What are GPU layers and how do they work? Models get loaded onto your GPU by layers. The amount of layers a model uses is determined by the training process. 
-This number is typically associated with `n_layer`.
+## GPU Usage
+The GPU Usage is a percentage for VRAM allocation. You can see both the percentage and the amount of VRAM underneath the slider. **ALWAYS** leave at least 1GB of VRAM for the operating system.
 
-How many layers will fit 8GB VRAM? The number of layers will always be different. This is because different models have different sizes and treat layers differently. 
-A model might have more bits in a layer, might have fewer layers, ect... If you want to know more about the calculations you can view this [article](https://nilanjpatel-108.medium.com/how-to-calculate-which-ai-model-size-3b-7b-13b-fits-your-computer-a4797673296e) for more information.
+The VRAM allocation is more of a recommendation than a hard cap. The process may use more VRAM than what you allocate. This difference depends on the size of the model. The difference is typically within a 200MB range. Small models may not use the entire allocation.
 
-## Optimizing Layers
-The best way to optimize your model is by using it. First, set the layers to a small amount `10`. Open `Task Manager` and go to the Performance tab. Click on the GPU you're using and monitor the `Dedicated GPU Memory`. Keep increasing the layers and reloading the server until you reach roughly 80% memory usage.
-If `Shared GPU Memory` is being used, you are using too many layers. `Tip: Sometimes fewer layers offers better performance.`
+## How It Works
+First we need to understand how and what GPU layers are. When a model is loaded it is loaded by layer. Each layer contains a portion of data for the model. The amount and size of layers depends on the model. Some models may have more layers than others. The size of the layer is also dependent on the model. Some models may have fewer layers but the size of each layer is large.
 
-Now test the model performance. You can also experiment with `Memory Lock` and `Flash Attention`. CCA does not offer a performance tool or metric. These features are planned just not yet implemented. Even without a performance metric, the difference should be visually noticed.
+When calculating VRAM allocation it takes into account how large each layer is and the amount. Loading a backend will also use various caches which take more allocation. The application tries to accurately calculate the size of all combined layers and the overhead.
+
+Calculation:
+* Overhead = kv_cache + computed_buffers
+* Total Vram Budget = total_available_vram * (gpuUsage / 100)
+* Layer allocation = total_vram_budget - overhead
+* Layers to use = Math.min(Math.floor(layer_allocation / data_per_layer), total_model_layers)
