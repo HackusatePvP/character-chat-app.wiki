@@ -1,1 +1,0 @@
-Now you need to setup the application. Please advance to [Server Settings](https://github.com/HackusatePvP/character-chat-app/wiki/Server-settings).
