@@ -29,3 +29,15 @@ When installing and using model, you need to use supported models. Only `GGUF` m
 
 ## GPU Usage
 This is where you set VRAM allocation for your GPU. There is a [guide](https://github.com/HackusatePvP/character-chat-app/wiki/Optimizing-GPU-Layers) which explains how this works. Essentially the application will calculate how much of the model to offload within the VRAM allocation. Please do not set it to 0.
+
+## Memory Lock
+Warning: This information may have some inaccuracies.
+
+When memory-lock is enabled, it disables RAM swapping. When a model is loaded onto RAM, it could be swapped out onto a swap space. This would drastically reduce model performance. With locking enabled, it prevents this swapping from happening. If the model is loaded entirely onto the GPU this setting does not matter.
+
+## Flash Attention
+Warning: This information may have some inaccuracies.
+
+Flash attention is a special attention algorithm which reduces computing power for long inputs. Some model may have built in attention algorithms, which would make this option incompatible. If a model does not support this option, it will have decreased quality and performance. 
+
+
