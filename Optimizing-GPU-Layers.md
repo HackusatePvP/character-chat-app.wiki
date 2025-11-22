@@ -12,6 +12,6 @@ When calculating VRAM allocation it takes into account how large each layer is a
 
 Calculation:
 * Overhead = kv_cache + computed_buffers
-* Total Vram Budget = total_available_vram * (gpuUsage / 100)
+* Total Vram Budget = total_available_vram * (gpu_usage / 100)
 * Layer allocation = total_vram_budget - overhead
 * Layers to use = Math.min(Math.floor(layer_allocation / data_per_layer), total_model_layers)
