@@ -2,6 +2,9 @@ This page is for assisting installations on Linux. Linux is a very robust operat
 
 **IMPORTANT**: Ubuntu is the supported platform. Do not follow this guide with any other distro. Ubuntu distros like, Mint and Pop should work.
 
+## Before You Start
+The application will try to set file permissions automatically. This is not guaranteed to work and you might to need permissions using `chmod`. Ensure the jar file has permissions to launch.
+
 ## Starting
 This guide will be specific to Debian using PopOS developed by system76. The installation should translate to both Ubuntu and Mint. An internet connection is required.
 
